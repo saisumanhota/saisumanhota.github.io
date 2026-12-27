@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sai Suman Hota | Digital Universe</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="spatial-nav.css">
+    </head>
+    <body>
+
+        <button class="back-button" id="backButton" aria-label="Go back">←</button>
+        
+        <aside class="sidebar" id="sidebar" aria-label="Settings">
+            <div class="side-head">
+                <strong>Settings</strong>
+                <button id="sideClose" aria-label="Close settings">✕</button>
+            </div>
+            <button class="side-link" data-page="home"><i>⌂</i><span>Home</span></button>
+            <button class="side-link" data-page="profile"><i>♙</i><span>Profile</span></button>
+            <button class="side-link" data-page="projects"><i>▱</i><span>Projects</span></button>
+            <button class="side-link" data-contact="true"><i>✉</i><span>Contact</span></button>
+
+            <button class="side-item" id="appearanceBtn" aria-expanded="false"><i>◐</i><span>Appearance</span></button>
+            <div class="theme-options" id="themeOptions" hidden>
+                <button data-theme-choice="nebula"><i style="background:linear-gradient(135deg,#28edff,#ad4aff)"></i>Nebula</button>
+                <button data-theme-choice="aurora"><i style="background:linear-gradient(135deg,#3dffb0,#0fb5ae)"></i>Aurora</button>
+                <button data-theme-choice="solar"><i style="background:linear-gradient(135deg,#ffd45c,#ff6a2b)"></i>Solar</button>
+                
+                <small>Background</small>
+                <button data-bg-choice="globe"><i style="background:#1954d5"></i>Globe</button>
+                <button data-bg-choice="stars"><i style="background:radial-gradient(#fff 25%,#0c1547 30%)"></i>Starfield</button>
+                <button data-bg-choice="space"><i style="background:#030613;border:1px solid #fff6"></i>Deep space</button>
+
+                <small>Orbit rings</small>
+                <button id="orbitBtn"><i style="border:2px solid #ad50ff"></i><span id="orbitLabel">On</span></button>
+
+                <small>Glass effect</small>
+                <button id="glassBtn"><i style="background:linear-gradient(135deg,#fff8,#fff1)"></i><span id="glassLabel">Frosted</span></button>
+                
+                <small>Text size</small>
+                <button id="textBtn"><i style="width:auto;height:auto">A</i><span id="textLabel">Normal</span></button>
+            </div>
+
+            <button class="side-item" id="aboutBtn" aria-expanded="false"><i>ⓘ</i><span>About</span></button>
+            <div class="about-text" id="aboutText" hidden>
+                <p>Hi, I'm Sai Suman Hota, a B.Tech student exploring web development, programming and creative technology.</p>
+                <p>This site is my Digital Universe, a place for my projects and ideas. It's built with HTML, CSS and JavaScript.</p>
+            </div>
+        </aside>
+
+
+        <header class="home-header" id="homeHeader">
+            <a class="brand" href="#home" data-page="home"><span class="brand-star">✧</span> Sai Suman Hota</a>
+            <nav aria-label="Home navigation">
+                <a href="#home" data-page="home" class="current">Home</a>
+                <a href="#profile" data-page="profile">Profile</a>
+                <a href="#projects" data-page="projects">Projects</a>
+                <a href="#contact" data-contact="true">Contact</a>
+            </nav>
+            
+            <div class="social-icons">
+                <a href="https://github.com/saisumanhota" target="_blank" rel="noopener" aria-label="GitHub">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/github.svg" alt="GitHub" width="22" height="22">
+                </a>
+                <a href="https://www.linkedin.com/in/saisuman-hota-1346b1410/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+            </div>
+        </header>
+
+        <div class="corner-control">
+            <button class="mode-button" id="modeButton" aria-label="Settings" aria-expanded="false" aria-controls="floatNav">
+                <span class="gear-icon">⚙</span>
+                <span class="hamburger-icon">☰</span>
+            </button>
+        </div>
+
+        <nav class="float-nav" id="floatNav" aria-label="Internal navigation">
+            <span class="bubble"></span>
+            <ul class="icon-list">
+                <li>
+                    <button data-page="home" aria-label="Home">⌂</button>
+                    <span>Home</span>
+                </li>
+                <li class="active">
+                    <button data-page="profile" aria-label="Profile">♙</button>
+                    <span>Profile</span>
+                </li>
+                <li class="contact-item">
+                    <button id="contactButton" aria-label="Contact Me" aria-expanded="false">▢</button>
+                    <span>Contact Me</span>
+                    <div class="contact-popup" id="contactPopup">
+                        <a href="https://wa.me/919692547520?text=Hi%20Suman%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+                        <a href="mailto:saisuman.hota15@gmail.com?subject=Message%20from%20your%20portfolio">Email</a>
+                    </div>
+                </li>
+                <li>
+                    <button id="settingsButton" aria-label="Settings">⚙</button>
+                    <span>Settings</span>
+                </li>
+            </ul>
+        </nav>
+
+
+        <main id="pageRoot">
+            <section class="page home-page active" id="home" aria-labelledby="welcomeTitle">
+                <div class="home-content">
+                    <div class="home-copy">
+
+                        <p class="eyebrow">WELCOME TO MY WORLD</p>
+
+                        <h1 id="welcomeTitle">Welcome to my<br><strong>Digital Universe</strong></h1>
+
+                        <p class="tagline">Explore my projects, discover my ideas, and join me on my journey through technology.</p>
+
+                        <div class="actions">
+                            <a class="primary-btn" href="#projects" data-page="projects">Explore Projects →</a>
+                            <a class="outline-btn" href="#profile" data-page="profile">♙ Know Me</a>
+                        </div>
+                    </div>
+
+                    <div class="orbit-stage" aria-hidden="true">
+                        <div class="orbit orbit-back"></div>
+                        <div class="orbit orbit-front"></div>
+                        <div class="orbit-spark"></div>
+                    </div>
+                </div>
+            </section>
+            
+            
+            <section class="page inner-page" id="profile" aria-labelledby="profileTitle" hidden>
+                <div class="profile-panel">
+                    <div class="profile-copy">
+                        <p class="eyebrow">ABOUT ME</p>
+                        
+                        <h1 id="profileTitle">Sai Suman <em>Hota</em></h1>
+                        
+                        <p class="profile-subtitle">B.Tech student building for the web</p>
+                        
+                        <h2>About Me</h2>
+                        
+                        <p>I'm a B.Tech student exploring web development, programming, and creative technology. I enjoy turning ideas into practical projects and learning by building.</p>
+                        <p class="muted">Currently learning and building with modern web technologies.</p>
+
+                        <div class="tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>Python</span>
+                        </div>
+                    </div>
+
+                    <div class="photo-placeholder">
+                        <img src="assets/profile-photo.jpg" alt="Sai Suman Hota">
+                    </div>
+                </div>
+
+                <div class="profile-links">
+                    <a href="https://github.com/saisumanhota" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/saisuman-hota-1346b1410/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    <span class="disabled-link" title="Add your resume URL">Resume (coming soon)</span>
+                </div>
+            </section>            
+
+            <section class="page inner-page projects-page" id="projects" aria-labelledby="projectsTitle" hidden>
+                <div class="section-heading">
+                    <p class="eyebrow">WHAT I'M BUILDING</p>
+                    <h1 id="projectsTitle">My <em>Projects</em></h1>
+                    <p>Exploring ideas, building solutions, and learning through code.</p>
+                </div>
+
+                <div class="project-tools">
+                    <label class="search-label">Search projects <input id="projectSearch" type="search" placeholder="Search by name or technology..."></label>
+                    
+                    <div class="filters" role="group" aria-label="Project categories">
+                        <button class="selected" data-filter="all">All Projects</button>
+                        <button data-filter="web">Web Development</button>
+                        <button data-filter="python">Python</button>
+                        <button data-filter="ai">AI & Automation</button>
+                    </div>
+                </div>
+                
+                <div class="project-grid" id="projectGrid">
+                    <article class="project-card" data-category="web" data-search="personal portfolio html css javascript web development">
+                        <div class="project-preview">✦ <span>Digital Universe</span>
+                        </div>
+                        
+                        <div class="project-body">
+                            <h2>Personal Portfolio</h2>
+
+                            <p>My futuristic portfolio website built with HTML, CSS and JavaScript.</p>
+                            
+                            <div class="tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+                            
+                            <a href="https://github.com/saisumanhota" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+                    
+                    <article class="project-card" data-category="upcoming" data-search="project two coming soon">
+                        <div class="project-preview placeholder">⌘ <span>Coming soon</span>
+                        </div>
+
+                        <div class="project-body">
+                            <h2>Project Two</h2>
+                            
+                            <p>Space reserved for your next project. Add its description and technologies when ready.</p>
+                            
+                            <div class="tags">
+                                <span>Upcoming</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="project-card" data-category="upcoming" data-search="project three coming soon">
+                        <div class="project-preview placeholder">◇ <span>Coming soon</span>
+                        </div>
+                        
+                        <div class="project-body">
+                            <h2>Project Three</h2>
+                            <p>Another project slot, ready for your next build and a live demo link.</p>
+                            
+                            <div class="tags">
+                                <span>Upcoming</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <p id="emptyProjects" hidden>No projects match your search or filter.</p>
+            </section>
+        </main>
+        
+        <div class="contact-sheet" id="contactSheet" hidden>
+            <a href="https://wa.me/919692547520?text=Hi%20Suman%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/whatsapp.svg" alt=""> WhatsApp
+            </a>
+            <a href="mailto:saisuman.hota15@gmail.com?subject=Message%20from%20your%20portfolio">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/gmail.svg" alt=""> Email
+            </a>
+        </div>
+
+        <div id="toast" role="status" aria-live="polite">
+        </div>
+        
+        <script src="script.js"></script>
+    </body>
+</html>

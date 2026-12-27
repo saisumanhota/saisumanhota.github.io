@@ -1,0 +1,129 @@
+/* Spatial glass menu for the Home header */
+@property --x{syntax:'<percentage>';inherits:true;initial-value:12.5%}
+
+.home-header nav{
+    --x:12.5%;
+    position:relative;
+    isolation:isolate;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    width: 300px;
+    height:58px;
+    transition:--x .4s cubic-bezier(.3,1.3,.5,1)
+}
+
+/* frosted bar with a notch under the bubble */
+.home-header nav::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    border-radius:22px;
+    background:linear-gradient(160deg,#ffffff38,#ffffff12 50%,#8a5cff30);
+    box-shadow:inset 0 1px 1px #ffffff90,inset 0 -1px 1px #4eeaff50;
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-mask:radial-gradient(circle 26px at var(--x) 13px,#0000 98%,#000);
+    mask:radial-gradient(circle 26px at var(--x) 13px,#0000 98%,#000)
+}
+
+/* floating glass bubble */
+.home-header nav::after{
+    content:'';
+    position:absolute;
+    z-index:-1;
+    top:-8px;
+    left:var(--x);
+    width:42px;
+    height:42px;
+    margin-left:-21px;
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 25%,#ffffffb0,#3b6bffd0 32%,#1a0fa8e6 75%);
+    box-shadow:inset 0 -3px 8px #4eeaff80,0 10px 22px #000a,0 0 18px #6a4dff90
+}
+
+.home-header nav a,
+.home-header nav a:hover,
+.home-header nav a.current{
+    position:relative;
+    height:58px;
+    padding:0;
+    background:none;
+    box-shadow:none;
+    border-radius:18px;
+    font-size:.73rem;
+    color:#fff
+}
+
+/* icons */
+.home-header nav a::before{
+    content:'';
+    position:absolute;
+    left:calc(50% - 12px);
+    top:17px;
+    width:24px;
+    height:24px;
+    background:currentColor;
+    -webkit-mask:var(--icon) center/contain no-repeat;
+    mask:var(--icon) center/contain no-repeat;
+    transition:transform .4s cubic-bezier(.3,1.3,.5,1)
+}
+
+/* labels show only on the active item */
+.home-header nav a{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    line-height:2.4;
+    text-shadow:none;
+    -webkit-text-fill-color:#fff0;
+    transition:-webkit-text-fill-color .3s
+}
+
+.home-header nav a.current{-webkit-text-fill-color:#fff}
+.home-header nav a.current::before{transform:translateY(-16px) scale(.85)}
+.home-header nav:has(a:nth-child(1).current){--x:12.5%}
+.home-header nav:has(a:nth-child(2).current){--x:37.5%}
+.home-header nav:has(a:nth-child(3).current){--x:62.5%}
+.home-header nav:has(a:nth-child(4).current){--x:87.5%}
+
+@media(hover:hover){
+    .home-header nav:has(a:hover) a.current{-webkit-text-fill-color:#fff0}
+    .home-header nav:has(a:hover) a.current::before{transform:none}
+    .home-header nav:has(a:hover) a:hover{-webkit-text-fill-color:#fff}
+    .home-header nav:has(a:hover) a:hover::before{transform:translateY(-16px) scale(.85)}
+    .home-header nav:has(a:nth-child(1):hover){--x:12.5%}
+    .home-header nav:has(a:nth-child(2):hover){--x:37.5%}
+    .home-header nav:has(a:nth-child(3):hover){--x:62.5%}
+    .home-header nav:has(a:nth-child(4):hover){--x:87.5%}
+}
+
+
+.home-header nav a:nth-child(1){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2011l8-7%208%207v9H4zM10%2020v-6h4v6%27/%3E%3C/svg%3E")}
+.home-header nav a:nth-child(2){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M4%2021c1-9%2015-9%2016%200%27/%3E%3C/svg%3E")}
+.home-header nav a:nth-child(3){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206h6l2%203h10v11H3z%27/%3E%3C/svg%3E")}
+.home-header nav a:nth-child(4){--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%205h16v12H9l-5%204z%27/%3E%3C/svg%3E")}
+
+@media(max-width:900px){
+    .home-header nav{
+        width:280px
+    }
+}
+
+@media(max-width:650px){
+    .home-header nav{
+        width:100%;
+        max-width:280px;
+        margin-top:8px
+    }
+}
+
+@media(max-width:650px){
+    .inner-page{padding-top:80px}
+    #orbitBtn,
+    .theme-options small:has(+ #orbitBtn){display:none}
+}
+
+@media(max-width:650px){
+    .float-nav{top:30px}
+}
